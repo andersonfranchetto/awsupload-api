@@ -1,0 +1,16 @@
+services:
+  mydocs-awsupload-api:
+    image: ghcr.io/andersonfranchetto/mydocs-awsupload-api${ENV_SUFFIX:-}:${IMAGE_TAG}
+    container_name: mydocs-awsupload-api${ENV_SUFFIX:-}
+    restart: always
+
+    ports:
+      - "${SERVER_PORT}:${SERVER_PORT}"
+    env_file:
+      - .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./logs:/app/logs
+    labels:
+      logging: "promtail"

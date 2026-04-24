@@ -1,0 +1,14 @@
+### Criar novo provisionamento no MyDocs
+POST http://localhost:8083/api/v1/provisioning
+Accept: */*
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiIxIiwicm9sZXMiOlsiQURNSU4iXSwibmFtZSI6IkFuZGVyc29uIEZyYW5jaGV0dG8iLCJqdGkiOiIxIiwiaWF0IjoxNzcyMTA2MDMyLCJleHAiOjE3NzI3MTA4MzJ9.4AajYwu8dLTWN8AKmV8n5yXb4dSf3LtVLox1uWX3pez_-fE4AE1e0xCpypG18ICS
+Content-Type: application/json
+
+{
+  "bucketName": "lider-associados",
+  "allowedOrigins": [
+    "https://app.mydocs.com.br",
+    "http://localhost:4200"
+  ],
+  "versioningEnabled": false
+}

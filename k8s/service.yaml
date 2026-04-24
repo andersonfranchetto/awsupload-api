@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mydocs-awsupload-api-service
+spec:
+  selector:
+    app: awsupload
+  ports:
+    - protocol: TCP
+      port: 8082      # Porta que outros microserviços vão chamar dentro do cluster
+      targetPort: 8082 # Porta onde sua app está ouvindo
+      nodePort: 30082
+  type: NodePort # Uso interno. Para acesso externo, usaremos o Nginx que você já tem

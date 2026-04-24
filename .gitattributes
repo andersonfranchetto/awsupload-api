@@ -1,0 +1,133 @@
+# ==================== LINE ENDINGS ====================
+# Força o uso de LF (Line Feed) em todos os arquivos de texto
+# Garante consistência entre diferentes sistemas operacionais
+
+# Configuração padrão: todos os arquivos de texto usam LF
+* text=auto eol=lf
+
+# ==================== JAVA & SPRING BOOT ====================
+
+# Código Java
+*.java text eol=lf
+*.kt text eol=lf
+*.groovy text eol=lf
+
+# Arquivos de configuração
+*.properties text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+*.conf text eol=lf
+
+# Build files
+*.gradle text eol=lf
+*.gradle.kts text eol=lf
+pom.xml text eol=lf
+build.gradle text eol=lf
+settings.gradle text eol=lf
+
+# ==================== FRONTEND ====================
+
+# JavaScript/TypeScript
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.mjs text eol=lf
+
+# CSS/HTML
+*.css text eol=lf
+*.scss text eol=lf
+*.sass text eol=lf
+*.less text eol=lf
+*.html text eol=lf
+*.htm text eol=lf
+
+# Vue, React, Angular
+*.vue text eol=lf
+*.angular text eol=lf
+
+# ==================== SCRIPTS ====================
+
+# Shell scripts (importante para execução em Unix/Linux)
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Batch scripts do Windows (devem usar CRLF)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# ==================== DOCUMENTAÇÃO ====================
+
+# Markdown e texto
+*.md text eol=lf
+*.txt text eol=lf
+*.adoc text eol=lf
+*.rst text eol=lf
+
+# ==================== DOCKER & CI/CD ====================
+
+Dockerfile text eol=lf
+*.dockerfile text eol=lf
+docker-compose.yml text eol=lf
+docker-compose.yaml text eol=lf
+.dockerignore text eol=lf
+
+# CI/CD
+.gitlab-ci.yml text eol=lf
+.travis.yml text eol=lf
+Jenkinsfile text eol=lf
+*.jenkinsfile text eol=lf
+
+# GitHub Actions
+.github/**/*.yml text eol=lf
+.github/**/*.yaml text eol=lf
+
+# ==================== ARQUIVOS BINÁRIOS ====================
+# Estes arquivos não devem ser modificados
+
+# Imagens
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg binary
+*.webp binary
+
+# Documentos
+*.pdf binary
+*.doc binary
+*.docx binary
+*.xls binary
+*.xlsx binary
+*.ppt binary
+*.pptx binary
+
+# Arquivos compactados
+*.zip binary
+*.tar binary
+*.gz binary
+*.7z binary
+*.rar binary
+
+# Java binários
+*.jar binary
+*.war binary
+*.ear binary
+*.class binary
+
+# Fontes
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.eot binary
+
+# ==================== GIT ====================
+
+.gitattributes text eol=lf
+.gitignore text eol=lf
+.gitmodules text eol=lf

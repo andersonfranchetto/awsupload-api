@@ -1,0 +1,9 @@
+rm carga.db && python syncronize-files-server.py \
+--dir "E:\Desktop" \
+--api-url "http://localhost:8082/api/v1/aws/upload-file/presigned" \
+    --token "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwicm9sZXMiOlsiQURNSU4iXSwibmFtZSI6IkFuZGVyc29uIEZyYW5jaGV0dG8iLCJqdGkiOiIxIiwiaWF0IjoxNzc0MjYxNDQwLCJleHAiOjE3NzQ4NjYyNDB9.5nCr82O0aJqyI7QaHMWeXKnPsZPv-syD-UoUI3XZvbonTKrj1Sud2BF7ZuHUJphnJzkwWqan9s-rOfIS9hcUNA" \
+    --dir-id "01KJZ03SJ0JCRVZJ2H4T8FENCA" \
+    --dir-path "administracao" \
+    --user-id "1" \
+    --tenant-id "1" \
+    --workers 5

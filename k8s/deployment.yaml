@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydocs-awsupload-api
+  labels:
+    app: awsupload
+spec:
+  replicas: 1 # Começamos com 1 para economizar RAM
+  selector:
+    matchLabels:
+      app: awsupload
+  template:
+    metadata:
+      labels:
+        app: awsupload
+        logging: "promtail" # Mantendo sua label de logs
+    spec:
+      containers:
+        - name: awsupload-api
+          image: ghcr.io/andersonfranchetto/mydocs-awsupload-api:IMAGE_TAG
+          ports:
+            - containerPort: 8082
+          # Injeção de variáveis via ConfigMap e Secret (Etapa anterior)
+          envFrom:
+            - configMapRef:
+                name: awsupload-config
+            - secretRef:
+                name: awsupload-secrets
+          # Limites de memória para não travar a VPS
+          resources:
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+            requests:
+              memory: "320Mi" # Mínimo necessário para o Spring Boot rodar estável
+              cpu: "100m"
+          # Healthcheck nativo do K8s
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8082
+            initialDelaySeconds: 120
+            periodSeconds: 60
+      # Essencial para baixar imagens privadas do GHCR
+      imagePullSecrets:
+        - name: ghcr-auth
